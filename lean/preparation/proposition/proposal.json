@@ -1,0 +1,136 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do there exist real sequences $(l_n)$, $(r_n)$ and $(q_n)$, each tending to $-4$ as $n\\to\\infty$",
+      "id": "root-branches-and-limits",
+      "lean_fragment": "  ∃ (l r q : ℕ → ℝ) (N : ℕ), 1 ≤ N ∧\n    Tendsto l atTop (𝓝 (-4)) ∧ Tendsto r atTop (𝓝 (-4)) ∧\n    Tendsto q atTop (𝓝 (-4)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "an integer $N\\ge 1$ such that for every integer $n\\ge N$",
+      "id": "common-eventual-threshold",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ (l r q : ℕ → ℝ) (N : ℕ), 1 ≤ N ∧\n    Tendsto l atTop (𝓝 (-4)) ∧ Tendsto r atTop (𝓝 (-4)) ∧\n    Tendsto q atTop (𝓝 (-4)) ∧\n    ∀ n, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$m=10^{2(2n+1)}=10^{4n+2}$",
+      "id": "odd-subsequence-parameter",
+      "lean_fragment": "def kimStolarskyParameter (n : ℕ) : ℕ := 10 ^ (4 * n + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $T_j=j(j+1)/2$.",
+      "id": "triangular-number",
+      "lean_fragment": "noncomputable def kimStolarskyTriangular (j : ℕ) : ℝ := (j : ℝ) * ((j : ℝ) + 1) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "L_{s,o}(x)&=\\sum_{j=1}^{s}(2j-1)^3+x^3+\\sum_{j=2}^{s}\\bigl(2j-2+(j-1)x\\bigr)^3,\\\\\nR_{s,o}(x)&=\\bigl(T_{2s-1}+(1+T_{s-1})x\\bigr)^2,\\\\",
+      "id": "odd-l-and-r-polynomials",
+      "lean_fragment": "noncomputable def kimStolarskyLOdd (m : ℕ) (x : ℝ) : ℝ :=\n  (∑ j ∈ Finset.Icc 1 m, (2 * (j : ℝ) - 1) ^ 3) + x ^ 3 +\n    ∑ j ∈ Finset.Icc 2 m, (2 * (j : ℝ) - 2 + ((j : ℝ) - 1) * x) ^ 3\n\nnoncomputable def kimStolarskyROdd (m : ℕ) (x : ℝ) : ℝ :=\n  (kimStolarskyTriangular (2 * m - 1) + (1 + kimStolarskyTriangular (m - 1)) * x) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_{m,o}(x)&=\\sum_{j=0}^{m}(4j+1+jx)\\bigl((j+1)(j-2)+j^2x\\bigr),\\\\\nQ_m(x)&=xP_{m,o}(x)-x^2+x^3.",
+      "id": "odd-p-and-q-polynomials",
+      "lean_fragment": "noncomputable def kimStolarskyPOdd (m : ℕ) (x : ℝ) : ℝ :=\n  ∑ j ∈ Finset.Icc 0 m,\n    (4 * (j : ℝ) + 1 + (j : ℝ) * x) *\n      (((j : ℝ) + 1) * ((j : ℝ) - 2) + (j : ℝ) ^ 2 * x)\n\nnoncomputable def kimStolarskyQOdd (m : ℕ) (x : ℝ) : ℝ := x * kimStolarskyPOdd m x - x ^ 2 + x ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "L_{m+1,o}(l_n)=0,\\qquad R_{m+1,o}(r_n)=0,\\qquad Q_m(q_n)=0.",
+      "id": "three-root-equations",
+      "lean_fragment": "      kimStolarskyLOdd (kimStolarskyParameter n + 1) (l n) = 0 ∧\n      kimStolarskyROdd (kimStolarskyParameter n + 1) (r n) = 0 ∧\n      kimStolarskyQOdd (kimStolarskyParameter n) (q n) = 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The simple continued fraction of a real number $y$ starts with complete quotient $u_0=y$. Its partial quotients are $a_i=\\lfloor u_i\\rfloor$, with $u_{i+1}=1/(u_i-a_i)$ whenever $u_i-a_i\\ne 0$. In a displayed prefix, the remainder must be nonzero at each step before the last displayed digit. The tail after the last displayed digit is unrestricted.",
+      "id": "ordinary-simple-continued-fraction",
+      "lean_fragment": "def kimStolarskyHasPrefix (x : ℝ) (digits : List ℝ) : Prop :=\n  ∀ i (hi : i < digits.length),\n    (⌊kimStolarskyCompleteQuotient x i⌋ : ℝ) = digits[i] ∧\n      (i + 1 < digits.length → Int.fract (kimStolarskyCompleteQuotient x i) ≠ 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "-l_n&=\\left[4;75\\cdot 10^{4n},3,4,1,\\frac{(15\\cdot 10^{2n})^2-23}{101},\\ldots\\right],\\\\",
+      "id": "l-prefix",
+      "lean_fragment": "noncomputable def kimStolarskyLDigits (n : ℕ) : List ℝ :=\n  [4, 75 * 10 ^ (4 * n), 3, 4, 1, ((15 * 10 ^ (2 * n)) ^ 2 - 23) / 101]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "-r_n&=\\left[4;50\\cdot 10^{4n}+2,\\left\\lfloor\\frac{10^{4n+2}}{7}\\right\\rfloor-1,\\ldots\\right],\\\\",
+      "id": "r-prefix",
+      "lean_fragment": "noncomputable def kimStolarskyRDigits (n : ℕ) : List ℝ :=\n  [4, 50 * 10 ^ (4 * n) + 2, (⌊(kimStolarskyParameter n : ℝ) / 7⌋ : ℝ) - 1]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "-q_n&=\\left[4;75\\cdot 10^{4n},3,\\left\\lceil\\frac{6\\cdot 10^{4n+2}+100}{35}\\right\\rceil,\\ldots\\right].",
+      "id": "q-prefix",
+      "lean_fragment": "noncomputable def kimStolarskyQDigits (n : ℕ) : List ℝ :=\n  [4, 75 * 10 ^ (4 * n), 3, (⌈(6 * (kimStolarskyParameter n : ℝ) + 100) / 35⌉ : ℝ)]",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-98b773592b097e2358b8d22ff377b43f0722f8dd",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition packages the three real-root branches, their limits and the three printed finite prefixes under one eventual quantifier. The fixed TrureTuring theorem supplies a refutation through the third digit of the R branch.",
+      "credit": "Seon-Hong Kim and Kenneth B. Stolarsky pose the conjecture in arXiv:2511.15133v1, Remark 4, and retain it in Integers 26 (2026), A98, Remark 3. The refutation is credited to the cited TrureTuring declaration at its fixed revision.",
+      "motivation": "The balanced odd-termination Nicomachus identity has three terms with real roots near minus four at large parameters. The authors ask for exact initial digits of the simple continued fractions of their negatives along a selected subsequence.",
+      "statement": "Do there exist real sequences $(l_n)$, $(r_n)$ and $(q_n)$, each tending to $-4$ as $n\\to\\infty$, and an integer $N\\ge 1$ such that for every integer $n\\ge N$, with $m=10^{2(2n+1)}=10^{4n+2}$, the following three root equations hold?\n\n$$\nL_{m+1,o}(l_n)=0,\\qquad R_{m+1,o}(r_n)=0,\\qquad Q_m(q_n)=0.\n$$\n\nFor the same indices, the negatives of the roots must have these simple continued-fraction prefixes.\n\n$$\n\\begin{aligned}\n-l_n&=\\left[4;75\\cdot 10^{4n},3,4,1,\\frac{(15\\cdot 10^{2n})^2-23}{101},\\ldots\\right],\\\\\n-r_n&=\\left[4;50\\cdot 10^{4n}+2,\\left\\lfloor\\frac{10^{4n+2}}{7}\\right\\rfloor-1,\\ldots\\right],\\\\\n-q_n&=\\left[4;75\\cdot 10^{4n},3,\\left\\lceil\\frac{6\\cdot 10^{4n+2}+100}{35}\\right\\rceil,\\ldots\\right].\n\\end{aligned}\n$$",
+      "title": "Kim–Stolarsky’s eventual three-prefix conjecture"
+    },
+    "zh": {
+      "contribution": "冻结命题把三条实根分支、各自的极限和原文三个有限前缀置于同一个最终成立量词之下。固定版本的 TrureTuring 声明通过 R 分支第三项的差异否证整个合取。",
+      "credit": "Seon-Hong Kim 与 Kenneth B. Stolarsky 在 arXiv:2511.15133v1 的 Remark 4 提出该猜想，并在 Integers 26（2026）、A98 的 Remark 3 保留。否证归于所引固定版本的 TrureTuring 声明。",
+      "motivation": "奇数终止情形的 Nicomachus 型平衡恒等式包含三个多项式项。参数很大时，三者都有接近负四的实根。作者考察指定子序列上这些根的相反数的简单连分数，并猜测其前几项有精确公式。",
+      "statement": "是否存在三条均在 $n\\to\\infty$ 时趋于 $-4$ 的实数序列 $(l_n)$、$(r_n)$、$(q_n)$，以及一个共同的整数阈值 $N\\ge 1$，使得对每个整数 $n\\ge N$，取 $m=10^{2(2n+1)}=10^{4n+2}$ 时，下列三个零点等式同时成立？\n\n$$\nL_{m+1,o}(l_n)=0,\\qquad R_{m+1,o}(r_n)=0,\\qquad Q_m(q_n)=0.\n$$\n\n对同一范围内的每个下标，三个零点的相反数还须具有如下简单连分数前缀。\n\n$$\n\\begin{aligned}\n-l_n&=\\left[4;75\\cdot 10^{4n},3,4,1,\\frac{(15\\cdot 10^{2n})^2-23}{101},\\ldots\\right],\\\\\n-r_n&=\\left[4;50\\cdot 10^{4n}+2,\\left\\lfloor\\frac{10^{4n+2}}{7}\\right\\rfloor-1,\\ldots\\right],\\\\\n-q_n&=\\left[4;75\\cdot 10^{4n},3,\\left\\lceil\\frac{6\\cdot 10^{4n+2}+100}{35}\\right\\rceil,\\ldots\\right].\n\\end{aligned}\n$$",
+      "title": "Kim–Stolarsky 关于三个连分数前缀最终成立的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-051036-829D-kim-stolarsky-eventual-three-prefix-conjecture",
+  "review_scope": {
+    "boundary_cases": "The first admissible n is N and the polynomial indices satisfy the source lower bound. The prefix may terminate on its final specified digit, with nonzero fractional parts required before it.",
+    "correspondence": {
+      "conclusion": "For every n at or above that threshold the three shifted or unshifted root equations and the three specified prefixes must all hold.",
+      "correspondence": "The clauses anchor the original manuscript text to the frozen target. Both published language fields give the same parameter, roots, limits, digit formulas and termination rule.",
+      "definitions": "The triangular numbers come from page 2. The exact inclusive sums and square come from Theorem 1. The complete quotients use floor and inverse fractional part.",
+      "hypotheses": "The branches are real sequences with limit minus four, and each qualifying n uses the author’s subsequence and a single common positive threshold.",
+      "reviewer": "site-review-ptkHdxQkH99mCudXJaNQ4SRoYO9Qkdwz64-iZG2JZGs",
+      "scope": "The reviewed proposition is the odd-termination conjunction of the three displayed prefixes. Remark 3 also records separate comparisons, ratio observations and an even-case analogue.",
+      "source_statement": "Integers 26 (2026), A98, page 6 Remark 3 gives the three odd-case prefixes for large n, with page 5 equation (7) supplying the three expressions."
+    },
+    "dependencies": "The target uses Mathlib for inclusive sums, real arithmetic, filters, floor, ceiling and fractional parts. Its complete-quotient recurrence is defined in the frozen target itself.",
+    "domains": "Positive integer indices in the source tail are natural indices under a positive bound in Lean. Roots and polynomial evaluations are real. The scanned digits are integer floors compared by real coercion.",
+    "nonvacuity": "Each threshold has an infinite tail, every required polynomial is defined there, and each fixed prefix has a positive number of prescribed digits whose remainder guards enforce genuine continuation.",
+    "preparer": "site-publication-98b773592b097e2358b8d22ff377b43f0722f8dd",
+    "reviewer": "site-review-ptkHdxQkH99mCudXJaNQ4SRoYO9Qkdwz64-iZG2JZGs",
+    "source_sha256": "deab67fe5c9f49523670ca469bea965d40bb31f57fef21ba087cdcdc919a93a6",
+    "target_digest": "6815ff1583e7793ba84d8a0057c82b1c4f70f06cd282cc47544efa493776b0dc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Seon-Hong Kim",
+      "Kenneth B. Stolarsky"
+    ],
+    "locator": "Remark 3, p. 6 (PDF p. 6), the three displayed odd-termination prefixes after “For large n, we conjecture”. The polynomials and their shifts are in Theorem 1, Eq. (7), p. 5.",
+    "path": "README.md",
+    "prior_credit": "Seon-Hong Kim and Kenneth B. Stolarsky proposed the three prefixes in arXiv:2511.15133v1 and retained them in Integers 26, A98. The cited TrureTuring declaration refutes the full conjunction using the R-prefix discrepancy at indices n congruent to 2 modulo 3.",
+    "revision": "98b773592b097e2358b8d22ff377b43f0722f8dd",
+    "sha256": "deab67fe5c9f49523670ca469bea965d40bb31f57fef21ba087cdcdc919a93a6"
+  },
+  "source_digest": "deab67fe5c9f49523670ca469bea965d40bb31f57fef21ba087cdcdc919a93a6",
+  "sources": {
+    "README.md": {
+      "sha256": "deab67fe5c9f49523670ca469bea965d40bb31f57fef21ba087cdcdc919a93a6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter\nopen scoped Topology BigOperators\n\nnoncomputable def kimStolarskyCompleteQuotient (x : ℝ) : ℕ → ℝ\n  | 0 => x\n  | n + 1 => kimStolarskyCompleteQuotient (Int.fract x)⁻¹ n\n\nnoncomputable def kimStolarskyTriangular (j : ℕ) : ℝ := (j : ℝ) * ((j : ℝ) + 1) / 2\n\nnoncomputable def kimStolarskyLOdd (m : ℕ) (x : ℝ) : ℝ :=\n  (∑ j ∈ Finset.Icc 1 m, (2 * (j : ℝ) - 1) ^ 3) + x ^ 3 +\n    ∑ j ∈ Finset.Icc 2 m, (2 * (j : ℝ) - 2 + ((j : ℝ) - 1) * x) ^ 3\n\nnoncomputable def kimStolarskyROdd (m : ℕ) (x : ℝ) : ℝ :=\n  (kimStolarskyTriangular (2 * m - 1) + (1 + kimStolarskyTriangular (m - 1)) * x) ^ 2\n\nnoncomputable def kimStolarskyPOdd (m : ℕ) (x : ℝ) : ℝ :=\n  ∑ j ∈ Finset.Icc 0 m,\n    (4 * (j : ℝ) + 1 + (j : ℝ) * x) *\n      (((j : ℝ) + 1) * ((j : ℝ) - 2) + (j : ℝ) ^ 2 * x)\n\nnoncomputable def kimStolarskyQOdd (m : ℕ) (x : ℝ) : ℝ := x * kimStolarskyPOdd m x - x ^ 2 + x ^ 3\n\ndef kimStolarskyParameter (n : ℕ) : ℕ := 10 ^ (4 * n + 2)\n\ndef kimStolarskyHasPrefix (x : ℝ) (digits : List ℝ) : Prop :=\n  ∀ i (hi : i < digits.length),\n    (⌊kimStolarskyCompleteQuotient x i⌋ : ℝ) = digits[i] ∧\n      (i + 1 < digits.length → Int.fract (kimStolarskyCompleteQuotient x i) ≠ 0)\n\nnoncomputable def kimStolarskyLDigits (n : ℕ) : List ℝ :=\n  [4, 75 * 10 ^ (4 * n), 3, 4, 1, ((15 * 10 ^ (2 * n)) ^ 2 - 23) / 101]\n\nnoncomputable def kimStolarskyRDigits (n : ℕ) : List ℝ :=\n  [4, 50 * 10 ^ (4 * n) + 2, (⌊(kimStolarskyParameter n : ℝ) / 7⌋ : ℝ) - 1]\n\nnoncomputable def kimStolarskyQDigits (n : ℕ) : List ℝ :=\n  [4, 75 * 10 ^ (4 * n), 3, (⌈(6 * (kimStolarskyParameter n : ℝ) + 100) / 35⌉ : ℝ)]\n\ndef wishpool_target_prop : Prop :=\n  ∃ (l r q : ℕ → ℝ) (N : ℕ), 1 ≤ N ∧\n    Tendsto l atTop (𝓝 (-4)) ∧ Tendsto r atTop (𝓝 (-4)) ∧\n    Tendsto q atTop (𝓝 (-4)) ∧\n    ∀ n, N ≤ n →\n      kimStolarskyLOdd (kimStolarskyParameter n + 1) (l n) = 0 ∧\n      kimStolarskyROdd (kimStolarskyParameter n + 1) (r n) = 0 ∧\n      kimStolarskyQOdd (kimStolarskyParameter n) (q n) = 0 ∧\n      kimStolarskyHasPrefix (-l n) (kimStolarskyLDigits n) ∧\n      kimStolarskyHasPrefix (-r n) (kimStolarskyRDigits n) ∧\n      kimStolarskyHasPrefix (-q n) (kimStolarskyQDigits n)\n",
+    "state": "preparing",
+    "target_digest": "6815ff1583e7793ba84d8a0057c82b1c4f70f06cd282cc47544efa493776b0dc"
+  },
+  "target_id": "proposition"
+}
