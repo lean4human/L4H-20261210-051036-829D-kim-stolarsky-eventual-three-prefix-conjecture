@@ -24,6 +24,30 @@
           "value": "该猜想研究 Nicomachus 型平衡恒等式在奇数终止情形下趋于 $-4$ 的零点，询问沿指定子序列达到充分大的下标后，连分数的前几项是否总符合给定公式。"
         }
       },
+      "review": {
+        "boundary_cases": "The first admissible n is N and the polynomial indices satisfy the source lower bound. The prefix may terminate on its final specified digit, with nonzero fractional parts required before it.",
+        "correspondence": {
+          "conclusion": "For every n at or above that threshold the three shifted or unshifted root equations and the three specified prefixes must all hold.",
+          "correspondence": "The clauses anchor the original manuscript text to the frozen target. Both published language fields give the same parameter, roots, limits, digit formulas and termination rule.",
+          "definitions": "The triangular numbers come from page 2. The exact inclusive sums and square come from Theorem 1. The complete quotients use floor and inverse fractional part.",
+          "hypotheses": "The branches are real sequences with limit minus four, and each qualifying n uses the author’s subsequence and a single common positive threshold.",
+          "reviewer": "site-review-ptkHdxQkH99mCudXJaNQ4SRoYO9Qkdwz64-iZG2JZGs",
+          "scope": "The reviewed proposition is the odd-termination conjunction of the three displayed prefixes. Remark 3 also records separate comparisons, ratio observations and an even-case analogue.",
+          "source_statement": "Integers 26 (2026), A98, page 6 Remark 3 gives the three odd-case prefixes for large n, with page 5 equation (7) supplying the three expressions."
+        },
+        "dependencies": "The target uses Mathlib for inclusive sums, real arithmetic, filters, floor, ceiling and fractional parts. Its complete-quotient recurrence is defined in the frozen target itself.",
+        "domains": "Positive integer indices in the source tail are natural indices under a positive bound in Lean. Roots and polynomial evaluations are real. The scanned digits are integer floors compared by real coercion.",
+        "evidence": {
+          "audit_sha256": "3fd73729bbd9239d40576b1ee9c78940b7e9cb85ce544f4e886c569c08c27621",
+          "owner_pull_request": 1,
+          "proposal_sha256": "40d163ac655ce6eea0faad2cda144091b071de8613e41e49c09a6d13eea8690b"
+        },
+        "nonvacuity": "Each threshold has an infinite tail, every required polynomial is defined there, and each fixed prefix has a positive number of prescribed digits whose remainder guards enforce genuine continuation.",
+        "preparer": "site-publication-98b773592b097e2358b8d22ff377b43f0722f8dd",
+        "reviewer": "site-review-ptkHdxQkH99mCudXJaNQ4SRoYO9Qkdwz64-iZG2JZGs",
+        "source_sha256": "deab67fe5c9f49523670ca469bea965d40bb31f57fef21ba087cdcdc919a93a6",
+        "target_digest": "6815ff1583e7793ba84d8a0057c82b1c4f70f06cd282cc47544efa493776b0dc"
+      },
       "source": {
         "authors": [
           "Seon-Hong Kim",
@@ -35,7 +59,7 @@
         "revision": "98b773592b097e2358b8d22ff377b43f0722f8dd",
         "sha256": "deab67fe5c9f49523670ca469bea965d40bb31f57fef21ba087cdcdc919a93a6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6815ff1583e7793ba84d8a0057c82b1c4f70f06cd282cc47544efa493776b0dc"
     }
   }
